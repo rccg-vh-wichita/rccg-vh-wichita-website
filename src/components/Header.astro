@@ -1,7 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import { Image } from 'astro:assets';
-import churchLogo from '../assets/images/victory-house-logo.png';
+import churchLogo from '../assets/images/victory-house-logo-tight.png';
 import { mainNav } from '../data/site';
 import { withBase } from '../utils/paths';
 
@@ -18,7 +18,11 @@ const isVisit = current.startsWith(visitPath);
   <div class="header-inner">
     <a class="brand" href={homePath} aria-label="RCCG Victory House Wichita home">
       <span class="brand-mark" aria-hidden="true">
-        <Image class="brand-logo" src={churchLogo} alt="" width={132} height={100} />
+        <Image class="brand-logo" src={churchLogo} alt="" width={160} height={114} />
+      </span>
+      <span class="brand-word">
+        <strong>Victory House</strong>
+        <small>RCCG · Wichita</small>
       </span>
       <span class="sr-only">RCCG Victory House Wichita</span>
     </a>
@@ -31,6 +35,7 @@ const isVisit = current.startsWith(visitPath);
         </a>
       ))}
       <a class:list={{ active: isResources }} href={resourcesPath}>Resources</a>
+      <span class="nav-blob" aria-hidden="true"></span>
       <span class="nav-tracer" aria-hidden="true"></span>
     </nav>
 
@@ -51,6 +56,8 @@ const isVisit = current.startsWith(visitPath);
     </button>
   </div>
 
+  <span class="scroll-progress" aria-hidden="true"></span>
+
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
     <nav aria-label="Mobile navigation">
       <a href={homePath}>Home</a>
@@ -67,9 +74,10 @@ const isVisit = current.startsWith(visitPath);
     position: sticky;
     top: 0;
     z-index: 100;
-    height: 94px;
-    border-bottom: 1px solid rgba(23, 35, 46, 0.13);
-    background: rgba(233, 223, 204, 0.96);
+    height: 86px;
+    border-bottom: 1px solid rgba(19, 33, 48, 0.1);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    transition: height 420ms var(--ease-out), box-shadow 420ms var(--ease-out), background 420ms ease;
     box-shadow: none;
     backdrop-filter: blur(18px);
   }
@@ -77,7 +85,8 @@ const isVisit = current.startsWith(visitPath);
   .site-header.over-hero {
     color: var(--white);
     border-bottom-color: rgba(255, 255, 255, 0.15);
-    background: rgba(23, 35, 46, 0.97);
+    border-bottom-color: rgba(253, 248, 239, 0.08);
+    background: color-mix(in srgb, var(--forest-deep) 94%, transparent);
     backdrop-filter: blur(18px);
   }
 
@@ -95,21 +104,48 @@ const isVisit = current.startsWith(visitPath);
     display: inline-flex;
     width: max-content;
     align-items: center;
+    gap: 14px;
     color: inherit;
+  }
+
+  .brand-word {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand-word strong {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 600;
+    font-variation-settings: 'SOFT' 50;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-word small {
+    margin-top: 6px;
+    color: var(--gold-deep);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .over-hero .brand-word small {
+    color: var(--gold);
   }
 
   .brand-mark {
     display: grid;
-    width: 100px;
-    height: 64px;
-    padding: 4px 7px;
+    width: 72px;
+    height: 54px;
+    padding: 4px 5px;
     overflow: hidden;
     place-items: center;
-    border: 1px solid rgba(23, 35, 46, 0.08);
-    border-radius: 12px;
+    border-radius: 10px;
     background: #fff;
-    box-shadow: 0 8px 24px rgba(8, 23, 37, 0.13);
-    transition: transform 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease;
+    box-shadow: 0 0 0 1px rgba(19, 33, 48, 0.08), 0 6px 18px -8px rgba(8, 23, 37, 0.35);
+    transition: transform 420ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease;
   }
 
   .brand:hover .brand-mark {
@@ -118,7 +154,7 @@ const isVisit = current.startsWith(visitPath);
   }
 
   .brand :global(.brand-logo) {
-    width: 86px;
+    width: 100%;
     height: auto;
   }
 
@@ -128,21 +164,21 @@ const isVisit = current.startsWith(visitPath);
     display: flex;
     position: relative;
     align-items: center;
-    gap: clamp(22px, 2.25vw, 36px);
-    padding: 0 28px;
+    gap: clamp(20px, 2.1vw, 34px);
+    padding: 5px 26px;
     color: var(--ink);
-    border: 1px solid rgba(23, 35, 46, 0.14);
+    border: 1px solid rgba(19, 33, 48, 0.12);
     border-radius: 999px;
-    background: rgba(240, 232, 216, 0.58);
-    box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.38);
-    backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(255, 252, 245, 0.75), rgba(240, 230, 212, 0.55));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px -16px rgba(19, 33, 48, 0.4);
+    backdrop-filter: blur(14px) saturate(1.2);
   }
 
   .over-hero .desktop-nav {
     color: rgba(255, 254, 249, 0.84);
-    border-color: rgba(255, 250, 240, 0.16);
-    background: rgba(255, 250, 240, 0.055);
-    box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.08);
+    border-color: rgba(253, 248, 239, 0.14);
+    background: linear-gradient(180deg, rgba(253, 248, 239, 0.09), rgba(253, 248, 239, 0.03));
+    box-shadow: inset 0 1px 0 rgba(253, 248, 239, 0.12), 0 10px 30px -18px rgba(0, 0, 0, 0.7);
   }
 
   .desktop-nav a {
@@ -153,9 +189,9 @@ const isVisit = current.startsWith(visitPath);
     align-items: center;
     padding: 0;
     border-radius: 0;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.035em;
+    font-size: 0.84rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
     transition: color 180ms ease;
   }
 
@@ -195,6 +231,59 @@ const isVisit = current.startsWith(visitPath);
     background: var(--gold);
   }
 
+
+  /* Sliding highlight that follows the hovered / active link */
+  .nav-blob {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 0;
+    width: calc(var(--nav-width) + 26px);
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(216, 150, 47, 0.16);
+    opacity: 0;
+    transform: translate(calc(var(--nav-left) - 13px), -50%);
+    transition: width 380ms var(--ease-out), transform 380ms var(--ease-out), opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .desktop-nav.is-ready .nav-blob {
+    opacity: 1;
+  }
+
+  .over-hero .nav-blob {
+    background: rgba(216, 150, 47, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(216, 150, 47, 0.28);
+  }
+
+  /* Compact header once the page scrolls */
+  .site-header.is-scrolled {
+    height: 72px;
+    box-shadow: 0 14px 34px -24px rgba(8, 18, 28, 0.55);
+  }
+
+  .site-header.is-scrolled .brand-mark {
+    transform: scale(0.86);
+  }
+
+  .brand-mark {
+    transform-origin: left center;
+  }
+
+  /* Gold reading-progress line under the header */
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--coral));
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
+
   .visit-btn {
     display: inline-flex;
     justify-self: end;
@@ -204,11 +293,39 @@ const isVisit = current.startsWith(visitPath);
     padding: 0 18px 0 20px;
     border: 1px solid var(--forest-deep);
     border-radius: 999px;
+    color: var(--white);
+    background: var(--forest-deep);
     font-size: 0.72rem;
     font-weight: 750;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+  }
+
+  .visit-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .visit-btn::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    content: '';
+    transform: translateX(-120%);
+    animation: visit-shine 1100ms 1400ms var(--ease-out) both;
+  }
+
+  .visit-btn.shine-done::before {
+    animation: none;
+  }
+
+  /* One sweep on first load, then it stays still */
+  @keyframes visit-shine {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(120%); }
   }
 
   .visit-btn :global(svg) {
@@ -221,9 +338,9 @@ const isVisit = current.startsWith(visitPath);
   }
 
   .visit-btn:hover {
-    color: var(--white);
-    background: var(--forest-deep);
-    border-color: var(--forest-deep);
+    color: var(--forest-deep);
+    background: var(--gold);
+    border-color: var(--gold);
     transform: translateY(-1px);
   }
 
@@ -296,6 +413,7 @@ const isVisit = current.startsWith(visitPath);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .visit-btn::before { animation: none; }
     .visit-state-icon :global(svg) {
       display: none;
       animation: none;
@@ -308,13 +426,15 @@ const isVisit = current.startsWith(visitPath);
   }
 
   .over-hero .visit-btn {
-    border-color: rgba(255, 254, 249, 0.64);
+    color: var(--forest-deep);
+    border-color: var(--gold);
+    background: var(--gold);
   }
 
   .over-hero .visit-btn:hover {
     color: var(--forest-deep);
-    border-color: var(--gold);
-    background: var(--gold);
+    border-color: var(--white);
+    background: var(--white);
   }
 
   .menu-toggle,
@@ -340,14 +460,14 @@ const isVisit = current.startsWith(visitPath);
     }
 
     .brand-mark {
-      width: 84px;
-      height: 52px;
-      padding: 3px 5px;
-      border-radius: 10px;
+      width: 62px;
+      height: 46px;
+      padding: 3px 4px;
+      border-radius: 9px;
     }
 
-    .brand :global(.brand-logo) {
-      width: 74px;
+    .brand-word strong {
+      font-size: 1.15rem;
     }
 
     .menu-toggle {
@@ -413,7 +533,7 @@ const isVisit = current.startsWith(visitPath);
       font-family: var(--font-display);
       font-size: clamp(1.8rem, 7.5vw, 2.6rem) !important;
       font-weight: 600;
-      letter-spacing: -0.035em !important;
+      letter-spacing: -.016em !important;
       line-height: 1.12 !important;
       opacity: 0;
       transform: translateY(16px);
@@ -470,6 +590,31 @@ const isVisit = current.startsWith(visitPath);
 
     nav?.classList.remove('is-ready');
   };
+
+  /* Plan-a-visit shine: only on the first page of a visit */
+  const visitBtn = document.querySelector<HTMLElement>('.visit-btn');
+  try {
+    if (sessionStorage.getItem('vh-shine')) visitBtn?.classList.add('shine-done');
+    else sessionStorage.setItem('vh-shine', '1');
+  } catch {
+    /* storage blocked: just let it play */
+  }
+
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 40);
+    header?.style.setProperty('--progress', String(max > 0 ? Math.min(1, y / max) : 0));
+  };
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(onScroll);
+  }, { passive: true });
+  onScroll();
 
   links.forEach((link) => link.addEventListener('pointerenter', () => moveTracer(link)));
   nav?.addEventListener('pointerleave', resetTracer);
