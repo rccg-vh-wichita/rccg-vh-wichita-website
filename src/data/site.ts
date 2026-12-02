@@ -126,45 +126,6 @@ export const leaders = [
   }
 ];
 
-export const recurringEvents = [
-  {
-    name: 'African Praise Sunday',
-    type: 'Worship',
-    description:
-      'A Sunday of praise and worship that celebrates our African heritage.'
-  },
-  {
-    name: 'Community Clothes Giveaway',
-    type: 'Outreach',
-    description:
-      'Free clothing and other useful items for people in our community.'
-  },
-  {
-    name: 'Diaper Giveaway',
-    type: 'Outreach',
-    description:
-      'Free diapers, wipes, and baby essentials for local families.'
-  },
-  {
-    name: 'Couples Dinner & Marriage Seminar',
-    type: 'Families',
-    description:
-      'An evening for couples with practical, biblical teaching on marriage.'
-  },
-  {
-    name: 'Mental Health Sunday',
-    type: 'Wellbeing',
-    description:
-      'An honest conversation about faith, mental health, and getting support.'
-  },
-  {
-    name: 'Night Vigil',
-    type: 'Prayer',
-    description:
-      'A late-night gathering for worship and prayer.'
-  }
-];
-
 export const resources = [
   {
     name: 'Open Heavens Daily',

@@ -1,7 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import { Image } from 'astro:assets';
-import churchLogo from '../assets/images/victory-house-logo.png';
+import churchLogo from '../assets/images/victory-house-logo-tight.png';
 import { church, mainNav } from '../data/site';
 import { withBase } from '../utils/paths';
 ---
@@ -48,8 +48,9 @@ import { withBase } from '../utils/paths';
 <style>
   .footer {
     padding: 76px 0 24px;
-    color: rgba(255, 254, 249, 0.82);
-    background: var(--forest-deep);
+    color: rgba(253, 248, 239, 0.78);
+    background: #0e1925;
+    border-top: 1px solid rgba(216, 150, 47, 0.25);
   }
 
   .footer-top {
@@ -60,9 +61,8 @@ import { withBase } from '../utils/paths';
 
   .footer-logo {
     display: grid;
-    width: 170px;
-    min-height: 116px;
-    padding: 7px 10px;
+    width: 150px;
+    padding: 8px 10px;
     place-items: center;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -78,7 +78,7 @@ import { withBase } from '../utils/paths';
   }
 
   .footer-logo :global(img) {
-    width: 150px;
+    width: 100%;
     height: auto;
   }
 
