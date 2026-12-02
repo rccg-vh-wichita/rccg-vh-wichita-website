@@ -62,8 +62,9 @@ const yearlyAlts = [
   'A speaker sharing at the lectern during a Victory House gathering'
 ];
 
+/* The Upcoming section (and its link) only exists while there is an upcoming event. */
 const jumpLinks = [
-  { href: '#upcoming', label: 'Upcoming' },
+  ...(upcoming.length > 0 ? [{ href: '#upcoming', label: 'Upcoming' }] : []),
   { href: '#weekly', label: 'Weekly' },
   { href: '#monthly', label: 'Monthly' },
   { href: '#yearly', label: 'Yearly' }
@@ -90,6 +91,7 @@ const jumpLinks = [
   </nav>
 
   <!-- Coming up -->
+  {upcoming.length > 0 && (
   <section class="upcoming section-sm" id="upcoming" data-upcoming>
     <div class="wrap">
       <div class="upcoming-head reveal">
@@ -155,14 +157,10 @@ const jumpLinks = [
             </div>
           </article>
         ))}
-
-        <div class="upcoming-empty" data-upcoming-empty hidden={upcoming.length > 0}>
-          <p>Nothing special on the calendar just yet.</p>
-          <a class="text-link" href="#weekly">This week's announcements <Arrow /></a>
-        </div>
       </div>
     </div>
   </section>
+  )}
 
   <!-- Every week -->
   <section class="weekly section" id="weekly">
@@ -273,7 +271,8 @@ const jumpLinks = [
 <script>
   /* Hide upcoming events that have ended (even if the site hasn't been rebuilt) and show a countdown. */
   const events = Array.from(document.querySelectorAll<HTMLElement>('[data-event]'));
-  const empty = document.querySelector<HTMLElement>('[data-upcoming-empty]');
+  const upcomingSection = document.querySelector<HTMLElement>('[data-upcoming]');
+  const upcomingLink = document.querySelector<HTMLElement>('.jump a[href="#upcoming"]');
   const dayKey = (d: Date) =>
     new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 
@@ -302,7 +301,11 @@ const jumpLinks = [
       chip.classList.toggle('is-live', now >= start);
     });
 
-    if (empty) empty.hidden = visible > 0;
+    /* Last event ended: drop the whole section and its jump link */
+    if (visible === 0) {
+      upcomingSection?.remove();
+      upcomingLink?.remove();
+    }
   };
 
   refresh();
@@ -590,26 +593,6 @@ const jumpLinks = [
 
   .feature-cal:hover {
     color: var(--ev-accent);
-  }
-
-  .upcoming-empty {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 34px 0;
-    border-block: 1px solid var(--line);
-  }
-
-  .upcoming-empty[hidden] {
-    display: none;
-  }
-
-  .upcoming-empty p {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 2.4vw, 2rem);
   }
 
   /* ——— Weekly ——— */
